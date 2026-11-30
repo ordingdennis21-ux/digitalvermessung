@@ -355,3 +355,8 @@ footer{background:#050e1b;border-top:1px solid var(--edge)}
   .nav{background:#0b1b31;border-bottom-color:var(--edge)}
   .glass{padding:24px 20px 26px;border-radius:20px}
 }
+
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#0f2440;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}.skip-link:focus{top:12px}
+main{overflow-wrap:break-word}
+img{height:auto}
+.hero-text h1{font-size:clamp(2.1rem,3.6vw,3.3rem);overflow-wrap:normal;hyphens:manual}
