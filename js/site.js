@@ -52,17 +52,31 @@ document.getElementById('form').addEventListener('submit',e=>{
     for(let i=0;i<70;i++) add(tx,rnd()*.6,tz,.05);}
   for(let i=0;i<5200;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*3.6;if(rnd()<r/4)continue;add(Math.cos(a)*r,0,Math.sin(a)*r*.75,.01)}
 
-  let w,h,dpr,t0=null,vis=true;
+  let w,h,dpr,t0=null,vis=true,raf=0;
   const fmt=n=>n.toLocaleString('de-DE');
   function size(){dpr=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
   const X0=-3.7,X1=3.7,SCAN=5200;
+
+  // Drehen per Ziehen: Versatz zu Drehwinkel (yaw) und Neigung (pitch), danach Feder zurück
+  const TILT=.3,PMIN=-.18,PMAX=.32,K=70,DAMP=2*Math.sqrt(K); // kritisch gedämpft, kein Nachschwingen
+  let oy=0,op=0,vy=0,vp=0,drag=null,last=0,hinted=false;
+  const hero=c.closest('.hero')||c.parentNode,hint=document.getElementById('scanHint');
+  const springing=()=>!still&&!drag&&(Math.abs(oy)>1e-3||Math.abs(op)>1e-3||Math.abs(vy)>1e-3||Math.abs(vp)>1e-3);
+  function kick(){if(!raf) raf=requestAnimationFrame(draw)}
+
   function draw(t){
+    raf=0;
     if(t0===null) t0=t; const el=t-t0;
+    const dt=Math.min(.05,last?(t-last)/1000:0);last=t;
+    if(springing()){ // Feder nur ohne reduzierte Bewegung
+      vy+=(-K*oy-DAMP*vy)*dt;oy+=vy*dt;vp+=(-K*op-DAMP*vp)*dt;op+=vp*dt;
+      if(!springing()){oy=op=vy=vp=0}
+    }
     x.clearRect(0,0,w,h);
     const prog=still?1:Math.min(1,el/SCAN);
     const front=X0+(X1-X0)*prog;
-    const ang=.58+(still?0:Math.sin(el*.00016)*.32),ca=Math.cos(ang),sa=Math.sin(ang);
-    const tilt=.3,ct=Math.cos(tilt),st=Math.sin(tilt);
+    const ang=.58+(still?0:Math.sin(el*.00016)*.32)+oy,ca=Math.cos(ang),sa=Math.sin(ang);
+    const tilt=TILT+op,ct=Math.cos(tilt),st=Math.sin(tilt);
     const s=Math.min(w/6.3,h/3.7);
     let shown=0;const hot=[];
     for(let k=0;k<NB;k++){
@@ -80,9 +94,51 @@ document.getElementById('form').addEventListener('submit',e=>{
     for(let i=0;i<hot.length;i+=2) x.fillRect(hot[i],hot[i+1],2,2);
     if(prog<1){countEl.textContent=fmt(shown*40)+' Punkte'}
     else{stateEl.textContent='Scan abgeschlossen';countEl.textContent=fmt(total*40)+' Punkte'}
-    if(!still&&vis) requestAnimationFrame(draw);
+    if(vis&&(!still||springing())) kick(); else last=0;
   }
-  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!vis&&!still){vis=true;requestAnimationFrame(draw)}vis=v}).observe(c);
-  addEventListener('resize',()=>{size();if(still)requestAnimationFrame(draw)});
-  size();requestAnimationFrame(draw);
+
+  // Treffer nur auf der Scanfläche, nicht auf Text, Links oder Bedienelementen
+  const onScan=e=>{
+    if(e.target.closest('a,button,input,select,textarea,label,.glass,.hero-strip')) return false;
+    const r=c.getBoundingClientRect();
+    return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+  };
+  const wrapPi=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  hero.style.touchAction='pan-y pinch-zoom'; // vertikal scrollt die Seite, horizontal dreht die Wolke
+  hero.addEventListener('pointerdown',e=>{
+    if(drag||(e.pointerType==='mouse'&&e.button!==0)||!onScan(e)) return;
+    if(e.pointerType==='mouse') e.preventDefault(); // keine Textauswahl beim Ziehen
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,oy:oy,op:op,t:e.timeStamp,lx:e.clientX,lt:e.timeStamp,v:0};
+    vy=vp=0;
+    try{hero.setPointerCapture(e.pointerId)}catch(_){}
+    hero.style.cursor='grabbing';
+  });
+  hero.addEventListener('pointermove',e=>{
+    if(!drag){if(e.pointerType==='mouse') hero.style.cursor=onScan(e)?'grab':'';return}
+    if(e.pointerId!==drag.id) return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y,px=Math.max(240,c.clientWidth);
+    oy=drag.oy+dx/px*Math.PI;
+    op=Math.max(PMIN,Math.min(PMAX,drag.op+dy/px*1.2));
+    const dtm=e.timeStamp-drag.lt;
+    if(dtm>0){drag.v=.7*((e.clientX-drag.lx)/px*Math.PI/(dtm/1000))+.3*drag.v;drag.lx=e.clientX;drag.lt=e.timeStamp}
+    if(!hinted&&Math.abs(dx)>8&&hint){hinted=true;hint.classList.add('is-used')}
+    kick();
+  });
+  function end(e,fling){
+    if(!drag||e.pointerId!==drag.id) return;
+    const v=fling&&e.timeStamp-drag.lt<80?drag.v:0; // Schwung nur bei zügigem Loslassen
+    drag=null;
+    hero.style.cursor=e.pointerType==='mouse'&&onScan(e)?'grab':'';
+    try{hero.releasePointerCapture(e.pointerId)}catch(_){}
+    if(still) return; // reduzierte Bewegung: Winkel bleibt stehen, kein Schwung, keine Rückfahrt
+    oy=wrapPi(oy); // kürzester Weg zurück zur Schwenkbewegung
+    vy=Math.max(-6,Math.min(6,v));
+    kick();
+  }
+  hero.addEventListener('pointerup',e=>end(e,true));
+  hero.addEventListener('pointercancel',e=>end(e,false)); // Browser übernimmt, z. B. vertikales Scrollen
+
+  new IntersectionObserver(e=>{const v=e[0].isIntersecting;vis=v;if(v&&!still){last=0;kick()}}).observe(c);
+  addEventListener('resize',()=>{size();kick()});
+  size();kick();
 })();
