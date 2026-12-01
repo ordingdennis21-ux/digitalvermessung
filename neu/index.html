@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Digitale Vermessung | 3D-Laserscanning, Punktwolken, CAD und BIM</title>
+<meta name="description" content="Präzise Bestandsdaten für sichere Planung: 3D-Laserscanning, Punktwolken, CAD-Pläne, BIM-Modelle, Aufmaß und Drohnenvermessung. Aus Ingolstadt, bundesweit im Einsatz.">
+<meta property="og:title" content="Digitale Vermessung | Präzise Bestandsdaten für sichere Planung">
+<meta property="og:description" content="3D-Laserscanning, Punktwolken, CAD und BIM für Architekten, Ingenieurbüros, Eigentümer und Projektentwickler.">
+<meta property="og:image" content="https://www.digitalevermessung.de/img/punktwolke-fassade.jpg">
+<meta name="theme-color" content="#081425">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Digitale Vermessung","url":"https://www.digitalevermessung.de","email":"info@digitalevermessung.de","telephone":"+49 1520 1300728","areaServed":"DE","address":{"@type":"PostalAddress","addressLocality":"Ingolstadt","addressCountry":"DE"},"sameAs":["https://www.facebook.com/digitalevermessung","https://www.instagram.com/digitalevermessung/","https://www.youtube.com/@DigitaleVermessung"]}
+</script>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/showcase.css">
+<link rel="stylesheet" href="css/konfigurator.css">
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="brand"><img width="426" height="101" src="img/logo.png" alt="Digitale Vermessung"></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menü</button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#workflow">Ergebnisse</a>
+      <a href="#zielgruppen">Für wen</a>
+      <a href="#referenzen">Referenzen</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="tel:+4915201300728" class="tel">+49 1520 1300728</a>
+      <a href="#anfrage" class="btn btn-main">Angebot anfragen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+<section class="hero">
+  <div class="scan" role="img" aria-label="Animation: Ein Gebäude wird per Laserscan Punkt für Punkt erfasst">
+    <canvas id="cloud"></canvas>
+    <div class="scan-note"><i></i><span id="scanState">Scan läuft</span><b id="scanCount">0 Punkte</b><span class="scan-hint" id="scanHint" aria-hidden="true">Ziehen zum Drehen</span></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-text glass">
+      <p class="eyebrow">3D-Laserscanning, CAD und BIM aus Ingolstadt</p>
+      <h1>Präzise Bestandsdaten. <span class="grad">Sichere Planung.</span></h1>
+      <p>Für Architekten, Ingenieurbüros, Bauherren und Projektentwickler: Wir erfassen Gebäude, Innenräume, Fassaden und Außenbereiche per 3D-Laserscanning und Drohne. Sie bekommen Punktwolke, CAD-Plan oder BIM-Modell, auch wenn der Betrieb weiterläuft.</p>
+      <div class="cta-row">
+        <a href="#anfrage" class="btn btn-main">Vermessungsprojekt anfragen</a>
+        <a href="#referenzen" class="btn btn-ghost">Referenzen ansehen</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="hero-strip">
+      <li><b>Millimeterbereich</b><span>Messgenauigkeit im Regelfall</span></li>
+      <li><b>Im laufenden Betrieb</b><span>erprobt in Werken, Möbelhäusern und Kasernen</span></li>
+      <li><b>Punktwolke, CAD, BIM</b><span>in Ihrem Datenformat</span></li>
+      <li><b>Deutschlandweit</b><span>Sitz in Ingolstadt</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="facts" aria-label="Kennzahlen">
+  <div class="wrap">
+    <ul data-reveal="group">
+      <li><b>500+</b><span>abgeschlossene Projekte</span></li>
+      <li><b>15</b><span>Fachleute im Team</span></li>
+      <li><b>3 Länder</b><span>Deutschland, Österreich, Mexiko</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="leistungen">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Leistungen</p>
+    <h2 data-reveal>Vom Scan vor Ort <span class="grad">bis zum fertigen Modell</span></h2>
+    <p class="intro" data-reveal>Laserscanner und Drohne erfassen den Bestand. Unser Team macht daraus Punktwolke, Plan oder Modell.</p>
+    <div class="services" data-reveal="group">
+      <a class="svc" href="#kontakt">
+        <img width="1050" height="1400" src="img/laserscanner-stativ.jpg" alt="Laserscanner auf Stativ in einem Rohbau" loading="lazy">
+        <div class="svc-body">
+          <h3>3D-Laserscanning</h3>
+          <p>Innenräume, Fassaden und Bestandsgebäude werden vollständig und detailgetreu erfasst. Das spart Nachmessungen.</p>
+          <div class="out"><b>Sie erhalten</b>Scandaten, innen und außen</div>
+        </div>
+      </a>
+      <a class="svc" href="#kontakt">
+        <img width="1400" height="1050" src="img/punktwolke-gebaeude.jpg" alt="Punktwolke eines mehrflügeligen Gebäudes" loading="lazy">
+        <div class="svc-body">
+          <h3>Punktwolke erstellen</h3>
+          <p>Alle Scans werden registriert, geprüft und zu einer einheitlichen, georeferenzierten Punktwolke zusammengeführt.</p>
+          <div class="out"><b>Sie erhalten</b>E57, RCP, RCS oder LAS</div>
+        </div>
+      </a>
+      <a class="svc" href="#kontakt">
+        <img width="646" height="1400" src="img/cad-plan.jpg" alt="Farbiger CAD-Grundriss" loading="lazy">
+        <div class="svc-body">
+          <h3>CAD-Planerstellung</h3>
+          <p>Grundrisse, Schnitte und Ansichten auf Grundlage der echten Bestandsdaten, als 2D-Bestandspläne.</p>
+          <div class="out"><b>Sie erhalten</b>DWG, DXF und PDF</div>
+        </div>
+      </a>
+      <a class="svc" href="#kontakt">
+        <img width="1400" height="788" src="img/bim-modell.jpg" alt="3D-Modell einer technischen Anlage mit Behältern" loading="lazy">
+        <div class="svc-body">
+          <h3>3D-BIM-Modell</h3>
+          <p>Digitale Gebäudemodelle für Planung, Koordination und Betrieb. Für Neubau, Umbau und Bestandsdokumentation.</p>
+          <div class="out"><b>Sie erhalten</b>IFC, Revit oder Archicad</div>
+        </div>
+      </a>
+      <a class="svc" href="#kontakt">
+        <img width="1050" height="1400" src="img/scanner-halle.jpg" alt="Mobiler Scanner in einer Industriehalle" loading="lazy">
+        <div class="svc-body">
+          <h3>Aufmaß-Service</h3>
+          <p>Gebäudeaufmaß für Entwurfs- und Ausführungsplanung. Ein persönlicher Ansprechpartner stimmt den Umfang mit Ihnen ab.</p>
+          <div class="out"><b>Sie erhalten</b>Aufmaß mit Flächen und Massen</div>
+        </div>
+      </a>
+      <a class="svc" href="#kontakt">
+        <img width="645" height="1400" src="img/drohne.jpg" alt="Vermessungsdrohne vor dem Start" loading="lazy">
+        <div class="svc-body">
+          <h3>Drohnenvermessung</h3>
+          <p>Dächer, Fassaden und Außenbereiche aus der Luft erfasst. Ergänzt den Scan am Boden, wo es das Projekt erfordert.</p>
+          <div class="out"><b>Sie erhalten</b>Luftdaten, eingebunden in die Punktwolke</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-paper sc-flow" id="workflow" aria-labelledby="sc-flow-h">
+  <div class="wrap">
+    <div class="sc-head">
+      <div>
+        <p class="eyebrow" data-reveal>Vom Scan zum Modell</p>
+        <h2 data-reveal id="sc-flow-h">Jede Station ist ein <span class="grad">fertiges Ergebnis</span></h2>
+        <p class="intro" data-reveal>Alles beginnt mit dem Scan vor Ort. Wie weit wir die Daten für Sie aufbereiten, entscheiden Sie. Hier sehen Sie, was auf jeder Station entsteht.</p>
+      </div>
+      <button type="button" class="sc-play" data-sc-play hidden aria-label="Pause, automatischer Wechsel der Stationen"><span class="sc-play-ico" aria-hidden="true"></span><span data-sc-play-txt>Pause</span></button>
+    </div>
+
+    <div class="sc-tabs sc-flow-grid" data-sc-tabs data-sc-auto>
+      <div class="sc-steps" role="tablist" aria-label="Stationen vom Scan zum Modell" aria-orientation="vertical">
+        <button type="button" class="sc-step" role="tab" id="sc-flow-t1" aria-controls="sc-flow-p1" aria-selected="true">
+          <span class="sc-num" aria-hidden="true">01</span>
+          <span class="sc-step-txt"><b>Scan vor Ort</b><small>Scandaten innen und außen</small></span>
+          <span class="sc-prog" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="sc-step" role="tab" id="sc-flow-t2" aria-controls="sc-flow-p2" aria-selected="false" tabindex="-1">
+          <span class="sc-num" aria-hidden="true">02</span>
+          <span class="sc-step-txt"><b>Punktwolke</b><small>E57, RCP, RCS, LAS</small></span>
+          <span class="sc-prog" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="sc-step" role="tab" id="sc-flow-t3" aria-controls="sc-flow-p3" aria-selected="false" tabindex="-1">
+          <span class="sc-num" aria-hidden="true">03</span>
+          <span class="sc-step-txt"><b>CAD-Plan</b><small>DWG, DXF, PDF</small></span>
+          <span class="sc-prog" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="sc-step" role="tab" id="sc-flow-t4" aria-controls="sc-flow-p4" aria-selected="false" tabindex="-1">
+          <span class="sc-num" aria-hidden="true">04</span>
+          <span class="sc-step-txt"><b>BIM-Modell</b><small>IFC, Revit, Archicad</small></span>
+          <span class="sc-prog" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="sc-stage">
+        <div class="sc-panel" role="tabpanel" id="sc-flow-p1" aria-labelledby="sc-flow-t1" tabindex="0">
+          <figure class="sc-frame">
+            <img class="sc-pos-scan" width="1050" height="1400" src="img/laserscanner-stativ.jpg" alt="Laserscanner auf Stativ in einem Rohbau" loading="lazy" decoding="async">
+            <figcaption class="sc-tag">Station 1 von 4</figcaption>
+          </figure>
+          <div class="sc-copy">
+            <h3>Scan vor Ort</h3>
+            <p>Der Laserscanner erfasst Innenräume, Fassaden und Außenbereiche vollständig und detailgetreu. Wo nötig, ergänzt die Drohne Dächer aus der Luft. Ihr Betrieb läuft dabei weiter.</p>
+            <dl class="sc-out"><dt>Sie erhalten</dt><dd>Scandaten, innen und außen</dd></dl>
+          </div>
+        </div>
+
+        <div class="sc-panel" role="tabpanel" id="sc-flow-p2" aria-labelledby="sc-flow-t2" tabindex="0">
+          <figure class="sc-frame">
+            <img width="1400" height="1050" src="img/punktwolke-gebaeude.jpg" alt="Punktwolke eines mehrflügeligen Gebäudes" loading="lazy" decoding="async">
+            <figcaption class="sc-tag">Station 2 von 4</figcaption>
+          </figure>
+          <div class="sc-copy">
+            <h3>Punktwolke</h3>
+            <p>Alle Scans werden registriert, geprüft und zu einer einheitlichen, georeferenzierten Punktwolke zusammengeführt. Damit kann Ihr Büro direkt selbst modellieren und zeichnen.</p>
+            <dl class="sc-out"><dt>Formate</dt><dd><code>E57</code><code>RCP</code><code>RCS</code><code>LAS</code></dd></dl>
+          </div>
+        </div>
+
+        <div class="sc-panel" role="tabpanel" id="sc-flow-p3" aria-labelledby="sc-flow-t3" tabindex="0">
+          <figure class="sc-frame">
+            <img class="sc-pos-plan" width="646" height="1400" src="img/cad-plan.jpg" alt="Farbiger CAD-Grundriss" loading="lazy" decoding="async">
+            <figcaption class="sc-tag">Station 3 von 4</figcaption>
+          </figure>
+          <div class="sc-copy">
+            <h3>CAD-Plan</h3>
+            <p>Aus der Punktwolke entstehen Grundrisse, Schnitte und Ansichten als 2D-Bestandspläne. Grundlage sind die echten Maße Ihres Gebäudes, nicht alte Unterlagen.</p>
+            <dl class="sc-out"><dt>Formate</dt><dd><code>DWG</code><code>DXF</code><code>PDF</code></dd></dl>
+          </div>
+        </div>
+
+        <div class="sc-panel" role="tabpanel" id="sc-flow-p4" aria-labelledby="sc-flow-t4" tabindex="0">
+          <figure class="sc-frame">
+            <img width="1400" height="788" src="img/bim-modell.jpg" alt="3D-Modell einer technischen Anlage mit Behältern" loading="lazy" decoding="async">
+            <figcaption class="sc-tag">Station 4 von 4</figcaption>
+          </figure>
+          <div class="sc-copy">
+            <h3>BIM-Modell</h3>
+            <p>Das digitale Gebäudemodell dient Planung, Koordination und Betrieb. Es eignet sich für Umbau und Bestandsdokumentation und ist Grundlage für Flächen und Massen.</p>
+            <dl class="sc-out"><dt>Formate</dt><dd><code>IFC</code><code>Revit (RVT)</code><code>Archicad</code></dd></dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sc-foot">Sie wissen schon, bis zu welcher Station Sie Daten brauchen? <a href="#kontakt">Projekt beschreiben</a></p>
+  </div>
+</section>
+
+<section class="band" id="pakete">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Drei Wege zum Ergebnis</p>
+    <h2 data-reveal>Sie wählen das Ergebnis, <span class="grad">wir liefern die Daten</span></h2>
+    <p class="intro" data-reveal>Drei Pakete, ein Scan. Sie entscheiden, ob Sie die Rohdaten selbst weiterverarbeiten oder fertige Pläne und Modelle bekommen.</p>
+    <div class="packs" data-reveal="group">
+      <article class="pack">
+        <p class="pack-tag">Scan</p>
+        <h3>Punktwolke</h3>
+        <p>Für Büros, die selbst modellieren und zeichnen.</p>
+        <ul>
+          <li>3D-Laserscan innen und außen</li>
+          <li>Registrierte, geprüfte Punktwolke</li>
+          <li>Georeferenziert</li>
+          <li>E57, RCP, RCS oder LAS</li>
+        </ul>
+        <a href="#anfrage" class="btn btn-ghost">Punktwolke anfragen</a>
+      </article>
+      <article class="pack pack-hi">
+        <p class="pack-tag">Scan und Plan</p>
+        <h3>Punktwolke mit CAD-Plänen</h3>
+        <p>Für Architektur, Umbau und Sanierung.</p>
+        <ul>
+          <li>Alles aus dem Paket Scan</li>
+          <li>Grundrisse, Schnitte, Ansichten</li>
+          <li>2D-Bestandszeichnungen</li>
+          <li>DWG, DXF und PDF</li>
+        </ul>
+        <a href="#anfrage" class="btn btn-main">Pläne anfragen</a>
+      </article>
+      <article class="pack">
+        <p class="pack-tag">Scan und Modell</p>
+        <h3>Punktwolke mit BIM-Modell</h3>
+        <p>Für Planung, Koordination und Betrieb.</p>
+        <ul>
+          <li>Alles aus dem Paket Scan</li>
+          <li>3D-Bestandsmodell</li>
+          <li>Grundlage für Flächen und Massen</li>
+          <li>IFC, Revit oder Archicad</li>
+        </ul>
+        <a href="#anfrage" class="btn btn-ghost">Modell anfragen</a>
+      </article>
+    </div>
+    <p class="packs-note">Den Preis nennen wir Ihnen nach einer kurzen Abstimmung zu Objekt, Fläche und Detailgrad.</p>
+  </div>
+</section>
+
+<section class="band band-ink" id="ablauf">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Ablauf</p>
+    <h2 data-reveal>Fünf Schritte vom Gebäude <span class="grad">zum Datensatz</span></h2>
+    <p class="intro" data-reveal>Sie wissen bei jedem Schritt, was passiert und was Sie am Ende bekommen.</p>
+    <ol class="chain" data-reveal="group">
+      <li><h3>Projektanalyse</h3><p>Wir klären Ihr Vorhaben und legen den Umfang der Vermessung fest.</p></li>
+      <li><h3>Scan vor Ort</h3><p>Erfassung mit dem Laserscanner, bei Bedarf zusätzlich mit der Drohne.</p></li>
+      <li><h3>Verarbeitung</h3><p>Die Scans werden registriert und zu einer Punktwolke zusammengeführt.</p></li>
+      <li><h3>Qualitätskontrolle</h3><p>Wir prüfen die Daten auf Vollständigkeit und Genauigkeit.</p></li>
+      <li><h3>Übergabe</h3><p>Sie erhalten Punktwolke, CAD-Plan oder BIM-Modell im gewünschten Format.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sc-aud" id="zielgruppen" aria-labelledby="sc-aud-h">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Für wen wir arbeiten</p>
+    <h2 data-reveal id="sc-aud-h">Gleicher Scan, <span class="grad">anderes Ziel</span></h2>
+    <p class="intro" data-reveal>Ein Architekt braucht andere Daten als ein Werksleiter. Wählen Sie Ihren Bereich und sehen Sie, welches Ergebnis zu Ihrer Aufgabe passt.</p>
+
+    <div class="sc-tabs" data-sc-tabs>
+      <div class="sc-pills" role="tablist" aria-label="Zielgruppen">
+        <button type="button" class="sc-pill" role="tab" id="sc-aud-t1" aria-controls="sc-aud-p1" aria-selected="true">Architekten</button>
+        <button type="button" class="sc-pill" role="tab" id="sc-aud-t2" aria-controls="sc-aud-p2" aria-selected="false" tabindex="-1">Ingenieurbüros und TGA</button>
+        <button type="button" class="sc-pill" role="tab" id="sc-aud-t3" aria-controls="sc-aud-p3" aria-selected="false" tabindex="-1">Industrie und Produktion</button>
+        <button type="button" class="sc-pill" role="tab" id="sc-aud-t4" aria-controls="sc-aud-p4" aria-selected="false" tabindex="-1">Eigentümer und Projektentwickler</button>
+        <button type="button" class="sc-pill" role="tab" id="sc-aud-t5" aria-controls="sc-aud-p5" aria-selected="false" tabindex="-1">Öffentliche Hand</button>
+      </div>
+
+      <div class="sc-panel sc-card" role="tabpanel" id="sc-aud-p1" aria-labelledby="sc-aud-t1" tabindex="0">
+        <div class="sc-task">
+          <h3 class="sc-label">Typische Aufgabe</h3>
+          <p class="sc-lead">Bestandsaufnahme vor Umbau und Sanierung, wenn alte Pläne fehlen oder nicht mehr stimmen.</p>
+          <p>Aufmaß für Entwurfs- und Ausführungsplanung, Fassaden und Innenräume eingeschlossen.</p>
+        </div>
+        <div class="sc-get">
+          <h3 class="sc-label">Was wir liefern</h3>
+          <ul>
+            <li>Grundrisse, Schnitte und Ansichten als 2D-Bestandspläne</li>
+            <li>Die Punktwolke dazu, falls Sie selbst nachmessen wollen</li>
+            <li>Auf Wunsch ein BIM-Modell im Bestand</li>
+          </ul>
+        </div>
+        <div class="sc-fmt">
+          <h3 class="sc-label">Passendes Format</h3>
+          <p class="sc-codes"><code>DWG</code><code>DXF</code><code>PDF</code><code>Archicad</code></p>
+          <a href="#kontakt" class="btn btn-main">Bestandspläne anfragen</a>
+        </div>
+      </div>
+
+      <div class="sc-panel sc-card" role="tabpanel" id="sc-aud-p2" aria-labelledby="sc-aud-t2" tabindex="0">
+        <div class="sc-task">
+          <h3 class="sc-label">Typische Aufgabe</h3>
+          <p class="sc-lead">Planung und Koordination im Bestand: Hallen, Tragwerke und technische Anlagen.</p>
+          <p>Sie modellieren selbst und brauchen dafür eine verlässliche Datengrundlage.</p>
+        </div>
+        <div class="sc-get">
+          <h3 class="sc-label">Was wir liefern</h3>
+          <ul>
+            <li>Registrierte, geprüfte und georeferenzierte Punktwolke</li>
+            <li>3D-Bestandsmodell für Planung und Koordination</li>
+            <li>CAD-Modelle technischer Anlagen</li>
+          </ul>
+        </div>
+        <div class="sc-fmt">
+          <h3 class="sc-label">Passendes Format</h3>
+          <p class="sc-codes"><code>E57</code><code>RCP</code><code>RCS</code><code>IFC</code><code>Revit (RVT)</code></p>
+          <a href="#anfrage" class="btn btn-main">Punktwolke anfragen</a>
+        </div>
+      </div>
+
+      <div class="sc-panel sc-card" role="tabpanel" id="sc-aud-p3" aria-labelledby="sc-aud-t3" tabindex="0">
+        <div class="sc-task">
+          <h3 class="sc-label">Typische Aufgabe</h3>
+          <p class="sc-lead">Produktionshallen und ganze Standorte erfassen, während die Produktion weiterläuft.</p>
+          <p class="sc-ref"><b>Aus der Praxis</b>Audi in Puebla: 500.000&nbsp;m² in zehn Tagen georeferenziert erfasst. Bei Bosch Produktionshallen und Hauptgebäude.</p>
+        </div>
+        <div class="sc-get">
+          <h3 class="sc-label">Was wir liefern</h3>
+          <ul>
+            <li>Georeferenzierte Punktwolke des gesamten Standorts</li>
+            <li>Erfassung mit mobilem Scanner, Dächer bei Bedarf per Drohne</li>
+            <li>Daten für Planung und Dokumentation</li>
+          </ul>
+        </div>
+        <div class="sc-fmt">
+          <h3 class="sc-label">Passendes Format</h3>
+          <p class="sc-codes"><code>E57</code><code>RCP</code><code>LAS</code><code>DWG</code><code>IFC</code></p>
+          <a href="#kontakt" class="btn btn-main">Standorterfassung anfragen</a>
+        </div>
+      </div>
+
+      <div class="sc-panel sc-card" role="tabpanel" id="sc-aud-p4" aria-labelledby="sc-aud-t4" tabindex="0">
+        <div class="sc-task">
+          <h3 class="sc-label">Typische Aufgabe</h3>
+          <p class="sc-lead">Flächenberechnung und Datengrundlagen für die Projektentwicklung.</p>
+          <p>Digitale Dokumentation von Bestandsgebäuden, damit alle Beteiligten mit denselben Daten arbeiten.</p>
+        </div>
+        <div class="sc-get">
+          <h3 class="sc-label">Was wir liefern</h3>
+          <ul>
+            <li>Aufmaß mit Flächen und Volumen</li>
+            <li>2D-Bestandspläne als Grundlage für die Planung</li>
+            <li>3D-Bestandsmodell als Grundlage für Flächen und Massen</li>
+          </ul>
+        </div>
+        <div class="sc-fmt">
+          <h3 class="sc-label">Passendes Format</h3>
+          <p class="sc-codes"><code>PDF</code><code>DWG</code><code>IFC</code></p>
+          <a href="#kontakt" class="btn btn-main">Aufmaß anfragen</a>
+        </div>
+      </div>
+
+      <div class="sc-panel sc-card" role="tabpanel" id="sc-aud-p5" aria-labelledby="sc-aud-t5" tabindex="0">
+        <div class="sc-task">
+          <h3 class="sc-label">Typische Aufgabe</h3>
+          <p class="sc-lead">Gebäude, Hallen und Liegenschaften erfassen, ohne den Dienstbetrieb zu unterbrechen.</p>
+          <p class="sc-ref"><b>Aus der Praxis</b>Bundeswehr: Gebäude, Hallen und Kasernenanlagen der Dienstleistungszentren bei laufendem Dienstbetrieb.</p>
+        </div>
+        <div class="sc-get">
+          <h3 class="sc-label">Was wir liefern</h3>
+          <ul>
+            <li>Punktwolken für Planung und Dokumentation</li>
+            <li>Bestandspläne für Umbau und Sanierung</li>
+            <li>BIM-Modelle für Planung und Betrieb</li>
+          </ul>
+        </div>
+        <div class="sc-fmt">
+          <h3 class="sc-label">Passendes Format</h3>
+          <p class="sc-codes"><code>IFC</code><code>DWG</code><code>PDF</code><code>E57</code></p>
+          <a href="#kontakt" class="btn btn-main">Projekt anfragen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band flush-top">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Datenformate</p>
+    <h2 data-reveal>Formate, die in <span class="grad">Ihre Software passen</span></h2>
+    <table class="formats" data-reveal>
+      <tr><th scope="row">Punktwolke</th><td><code>E57</code><code>RCP</code><code>RCS</code><code>LAS</code></td></tr>
+      <tr><th scope="row">CAD</th><td><code>DWG</code><code>DXF</code></td></tr>
+      <tr><th scope="row">BIM</th><td><code>IFC</code><code>Revit (RVT)</code><code>Archicad</code></td></tr>
+      <tr><th scope="row">Dokumentation</th><td><code>PDF</code></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="band band-paper" id="einblicke">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Einblicke</p>
+    <h2 data-reveal>So sehen <span class="grad">unsere Daten aus</span></h2>
+    <p class="intro" data-reveal>Punktwolken und Modelle aus unserer Arbeit, vom Dachstuhl bis zur Industriehalle.</p>
+  </div>
+  <div class="gallery" tabindex="0" aria-label="Bildergalerie, seitlich scrollbar">
+    <figure><img width="1400" height="1050" src="img/punktwolke-dachstuhl.jpg" alt="Punktwolke eines Dachstuhls" loading="lazy"><figcaption>Dachstuhl als Punktwolke</figcaption></figure>
+    <figure><img width="1400" height="1050" src="img/punktwolke-treppe.jpg" alt="Punktwolke einer historischen Treppe" loading="lazy"><figcaption>Treppe mit Geländer als Punktwolke</figcaption></figure>
+    <figure><img width="787" height="1400" src="img/modell-fassade.jpg" alt="3D-Modell einer Gebäudefassade" loading="lazy"><figcaption>Fassade als 3D-Modell</figcaption></figure>
+    <figure><img width="787" height="1400" src="img/punktwolke-halle.jpg" alt="Punktwolke einer Halle mit Dachtragwerk" loading="lazy"><figcaption>Halle mit Tragwerk</figcaption></figure>
+    <figure><img width="1080" height="718" src="img/modell-anlage.jpg" alt="3D-Modell einer Antennenanlage in CAD" loading="lazy"><figcaption>Technische Anlage im CAD-Modell</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="referenzen">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Referenzen</p>
+    <h2 data-reveal>Vermessen, während <span class="grad">der Betrieb weiterläuft</span></h2>
+    <p class="intro" data-reveal>Produktion, Verkauf und Dienstbetrieb müssen für unsere Arbeit nicht unterbrochen werden.</p>
+    <div class="lead-ref" data-reveal>
+      <div class="num"><b>rund 500.000 m²</b><span>in zehn Tagen erfasst</span></div>
+      <div class="txt">
+        <h3>Audi, Werk Puebla (Mexiko)</h3>
+        <p>Georeferenzierte Erfassung des Werks, während die Produktion weiterlief.</p>
+      </div>
+    </div>
+    <div class="refs" data-reveal="group">
+      <div><small>Industrie</small><h3>Bosch</h3><p>Produktionshallen und Hauptgebäude. Punktwolken für Planung und Dokumentation.</p></div>
+      <div><small>Handel, Österreich</small><h3>Douglas Österreich</h3><p>Bestandserfassung von Filialen. Punktwolken per Cloud an jedem Standort verfügbar.</p></div>
+      <div><small>Handel, Deutschland</small><h3>XXXLutz</h3><p>Möbelhäuser im regulären Geschäftsbetrieb erfasst, ohne den Verkauf zu stören.</p></div>
+      <div><small>Öffentliche Hand</small><h3>Bundeswehr-Dienstleistungszentren</h3><p>Gebäude, Hallen und Kasernenanlagen, erfasst bei laufendem Dienstbetrieb.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-paper" id="ueber-uns">
+  <div class="wrap about">
+    <img width="1050" height="1400" src="img/scanner-halle.jpg" alt="Mobiler Scanner bei der Erfassung einer Industriehalle" loading="lazy">
+    <div>
+      <p class="eyebrow" data-reveal>Über uns</p>
+    <h2 data-reveal>Präzise erfasst, <span class="grad">sinnvoll aufbereitet</span></h2>
+      <p class="intro" data-reveal>Digitale Vermessung wurde gegründet, um Architekten, Ingenieuren und Immobilienbesitzern moderne Vermessung aus einer Hand zu bieten. Unser Ziel: präzise Daten als solide Grundlage für erfolgreiche Planungen.</p>
+      <ul>
+        <li>Unser Team begleitet Ihr Projekt vom ersten Gespräch bis zur Datenübergabe.</li>
+        <li>Sie haben einen festen, persönlichen Ansprechpartner.</li>
+        <li>Scan, Punktwolke, CAD-Plan und BIM-Modell aus einer Hand.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>FAQ</p>
+    <h2 data-reveal>Häufige Fragen, <span class="grad">kurz beantwortet</span></h2>
+    <div class="faq" data-reveal>
+      <details><summary>Wie genau sind die Messungen?</summary><p>Moderne Laserscanner erreichen im Regelfall Messgenauigkeiten im Millimeterbereich. Die Genauigkeit richtet sich nach Projektumfang und Ihren Anforderungen.</p></details>
+      <details><summary>Wie lange dauert die Erfassung?</summary><p>Kleinere Gebäude sind oft an einem Tag erfasst. Größere Industrieanlagen brauchen mehr Zeit. Ein Werk mit rund 500.000 m² haben wir in zehn Tagen erfasst.</p></details>
+      <details><summary>Muss der Betrieb für die Vermessung ruhen?</summary><p>Nein. Wir haben Produktionsstandorte, Möbelhäuser und Kasernen im laufenden Betrieb erfasst.</p></details>
+      <details><summary>In welchen Formaten bekomme ich die Daten?</summary><p>Punktwolken als E57, RCP, RCS oder LAS. CAD als DWG oder DXF. BIM als IFC, Revit oder Archicad. Dazu Pläne als PDF.</p></details>
+      <details><summary>Wo sind Sie im Einsatz?</summary><p>Unser Sitz ist in Ingolstadt. Wir arbeiten in ganz Deutschland.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band kf" id="anfrage" aria-labelledby="kf-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Projekt-Anfrage</p>
+    <h2 data-reveal id="kf-title">In fünf Schritten <span class="grad">zur passenden Anfrage</span></h2>
+    <p class="intro" data-reveal>Ein paar Angaben zu Objekt, Fläche und Ergebnis genügen, damit wir Ihr Projekt einschätzen können. Am Ende öffnet sich Ihr E-Mail-Programm mit der fertigen Anfrage.</p>
+
+    <div class="kf-shell" id="kf">
+      <form class="kf-form" id="kfForm" novalidate>
+        <div class="kf-progress">
+          <p class="kf-count" id="kf-status" aria-live="polite">Schritt <span id="kf-now">1</span> von 5</p>
+          <div class="kf-bar" aria-hidden="true"><i id="kf-fill"></i></div>
+          <ol class="kf-steps">
+            <li class="kf-step-dot" data-kf-dot="1" aria-current="step"><span>1</span><b>Objekt</b></li>
+            <li class="kf-step-dot" data-kf-dot="2"><span>2</span><b>Fläche</b></li>
+            <li class="kf-step-dot" data-kf-dot="3"><span>3</span><b>Ergebnis</b></li>
+            <li class="kf-step-dot" data-kf-dot="4"><span>4</span><b>Details</b></li>
+            <li class="kf-step-dot" data-kf-dot="5"><span>5</span><b>Kontakt</b></li>
+          </ol>
+        </div>
+
+        <fieldset class="kf-panel" data-kf-step="1" aria-describedby="kf-err-1">
+          <legend class="kf-legend" tabindex="-1">Um welches Objekt geht es?</legend>
+          <div class="kf-grid kf-grid-5">
+            <label class="kf-opt"><input class="kf-in" type="radio" name="objekt" value="Wohngebäude" required><span class="kf-card">
+              <svg class="kf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+              <b>Wohngebäude</b><small>Haus, Wohnung, Wohnanlage</small></span></label>
+            <label class="kf-opt"><input class="kf-in" type="radio" name="objekt" value="Gewerbe oder Büro"><span class="kf-card">
+              <svg class="kf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4h10v17"/><path d="M15 9h4v12"/><path d="M8 8h1M11 8h1M8 12h1M11 12h1M8 16h1M11 16h1"/><path d="M3 21h18"/></svg>
+              <b>Gewerbe oder Büro</b><small>Büro, Handel, Praxis, Filiale</small></span></label>
+            <label class="kf-opt"><input class="kf-in" type="radio" name="objekt" value="Industrie oder Halle"><span class="kf-card">
+              <svg class="kf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21V11l5 3v-3l5 3v-3l5 3V5h3v16z"/><path d="M7 18h2M12 18h2"/></svg>
+              <b>Industrie oder Halle</b><small>Produktion, Lager, technische Anlage</small></span></label>
+            <label class="kf-opt"><input class="kf-in" type="radio" name="objekt" value="Denkmal oder Altbau"><span class="kf-card">
+              <svg class="kf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9 12 4l9 5"/><path d="M4 9h16"/><path d="M6 9v9M10 9v9M14 9v9M18 9v9"/><path d="M3 21h18M4 18h16"/></svg>
+              <b>Denkmal oder Altbau</b><small>Historischer Bestand, Sanierung</small></span></label>
+            <label class="kf-opt"><input class="kf-in" type="radio" name="objekt" value="Außenanlage oder Gelände"><span class="kf-card">
+              <svg class="kf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 20l6-8 4 5 3-3 7 6z"/><circle cx="17" cy="6" r="2.5"/></svg>
+              <b>Außenanlage oder Gelände</b><small>Grundstück, Freifläche, Topografie</small></span></label>
+          </div>
+          <p class="kf-err" id="kf-err-1" role="alert"></p>
+        </fieldset>
+
+        <fieldset class="kf-panel" data-kf-step="2" aria-describedby="kf-hint-2 kf-err-2">
+          <legend class="kf-legend" tabindex="-1">Wie groß ist die Fläche ungefähr?</legend>
+          <p class="kf-hint" id="kf-hint-2">Bei Gebäuden die gesamte Geschossfläche, bei Außenanlagen die Grundstücksfläche. Eine grobe Schätzung reicht.</p>
+          <div class="kf-grid kf-grid-3">
+            <label class="kf-opt"><input class="kf-in" type="radio" name="flaeche" value="bis 200 m²"><span class="kf-card kf-card-sm"><b>bis 200 m²</b></span></label>
+            <label class="kf-opt"><input class="kf-in" type="radio" name="flaeche" value="200 bis 1.000 m²"><span class="kf-card kf-card-sm"><b>200 bis 1.000 m²</b></span></label>
+            <label class="kf-opt"><input class="kf-in" type="radio" name="flaeche" value="1.000 bis 5.000 m²"><span class="kf-card kf-card-sm"><b>1.000 bis 5.000 m²</b></span></label>
+            <label class="kf-opt"><input class="kf-in" type="radio" name="flaeche" value="5.000 bis 20.000 m²"><span class="kf-card kf-card-sm"><b>5.000 bis 20.000 m²</b></span></label>
+            <label class="kf-opt"><input class="kf-in" type="radio" name="flaeche" value="über 20.000 m²"><span class="kf-card kf-card-sm"><b>über 20.000 m²</b></span></label>
+            <label class="kf-opt"><input class="kf-in" type="radio" name="flaeche" value="noch unbekannt"><span class="kf-card kf-card-sm"><b>Weiß ich noch nicht</b></span></label>
+          </div>
+          <label class="kf-field kf-field-short">Genauer Wert in m², falls bekannt (optional)
+            <input type="text" name="flaeche_genau" inputmode="numeric" autocomplete="off" maxlength="12">
+          </label>
+          <p class="kf-err" id="kf-err-2" role="alert"></p>
+        </fieldset>
+
+        <fieldset class="kf-panel" data-kf-step="3" aria-describedby="kf-err-3">
+          <legend class="kf-legend" tabindex="-1">Welches Ergebnis brauchen Sie?</legend>
+          <div class="kf-grid kf-grid-2">
+            <label class="kf-opt"><input class="kf-in" type="radio" name="ergebnis" value="Punktwolke"><span class="kf-card">
+              <b>Punktwolke</b><small>Für Büros, die selbst zeichnen und modellieren</small><em>E57, RCP, RCS oder LAS</em></span></label>
+            <label class="kf-opt"><input class="kf-in" type="radio" name="ergebnis" value="Punktwolke und CAD-Pläne"><span class="kf-card">
+              <b>Punktwolke und CAD-Pläne</b><small>Grundrisse, Schnitte und Ansichten</small><em>DWG, DXF und PDF</em></span></label>
+            <label class="kf-opt"><input class="kf-in" type="radio" name="ergebnis" value="Punktwolke und BIM-Modell"><span class="kf-card">
+              <b>Punktwolke und BIM-Modell</b><small>3D-Bestandsmodell für Planung und Betrieb</small><em>IFC, Revit oder Archicad</em></span></label>
+            <label class="kf-opt"><input class="kf-in" type="radio" name="ergebnis" value="Noch offen, bitte beraten"><span class="kf-card">
+              <b>Noch offen</b><small>Wir klären gemeinsam, was Ihr Projekt braucht</small></span></label>
+          </div>
+          <p class="kf-err" id="kf-err-3" role="alert"></p>
+        </fieldset>
+
+        <fieldset class="kf-panel" data-kf-step="4">
+          <legend class="kf-legend" tabindex="-1">Gibt es Besonderheiten?</legend>
+          <p class="kf-hint">Alles in diesem Schritt ist freiwillig.</p>
+          <div class="kf-sub">
+            <p class="kf-subhead" id="kf-zusatz-h">Zusätzlich gewünscht</p>
+            <div class="kf-grid kf-grid-2" role="group" aria-labelledby="kf-zusatz-h">
+              <label class="kf-opt"><input class="kf-in" type="checkbox" name="zusatz" value="Dach und Fassade zusätzlich per Drohne"><span class="kf-card kf-card-check"><b>Dach und Fassade per Drohne</b></span></label>
+              <label class="kf-opt"><input class="kf-in" type="checkbox" name="zusatz" value="Betrieb läuft während der Erfassung weiter"><span class="kf-card kf-card-check"><b>Betrieb läuft während der Erfassung weiter</b></span></label>
+              <label class="kf-opt"><input class="kf-in" type="checkbox" name="zusatz" value="Georeferenzierung"><span class="kf-card kf-card-check"><b>Georeferenzierung</b></span></label>
+              <label class="kf-opt"><input class="kf-in" type="checkbox" name="zusatz" value="Grundlage für Flächen- und Massenermittlung"><span class="kf-card kf-card-check"><b>Grundlage für Flächen und Massen</b></span></label>
+            </div>
+          </div>
+          <div class="kf-sub">
+            <p class="kf-subhead" id="kf-detail-h">Detailgrad der Pläne oder des Modells</p>
+            <div class="kf-grid kf-grid-3" role="radiogroup" aria-labelledby="kf-detail-h">
+              <label class="kf-opt"><input class="kf-in" type="radio" name="detail" value="Übersicht"><span class="kf-card kf-card-sm"><b>Übersicht</b><small>Wände, Öffnungen, Höhen</small></span></label>
+              <label class="kf-opt"><input class="kf-in" type="radio" name="detail" value="Ausführliche Darstellung"><span class="kf-card kf-card-sm"><b>Ausführlich</b><small>Mit Bauteilen und Details</small></span></label>
+              <label class="kf-opt"><input class="kf-in" type="radio" name="detail" value="Noch offen"><span class="kf-card kf-card-sm"><b>Noch offen</b><small>Klären wir gemeinsam</small></span></label>
+            </div>
+          </div>
+          <div class="kf-sub">
+            <p class="kf-subhead" id="kf-termin-h">Zeitrahmen</p>
+            <div class="kf-grid kf-grid-3" role="radiogroup" aria-labelledby="kf-termin-h">
+              <label class="kf-opt"><input class="kf-in" type="radio" name="termin" value="Möglichst bald"><span class="kf-card kf-card-sm"><b>Möglichst bald</b></span></label>
+              <label class="kf-opt"><input class="kf-in" type="radio" name="termin" value="In den nächsten Monaten"><span class="kf-card kf-card-sm"><b>In den nächsten Monaten</b></span></label>
+              <label class="kf-opt"><input class="kf-in" type="radio" name="termin" value="Noch kein fester Termin"><span class="kf-card kf-card-sm"><b>Noch kein fester Termin</b></span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="kf-panel" data-kf-step="5" aria-describedby="kf-err-5">
+          <legend class="kf-legend" tabindex="-1">Ihre Angaben und Kontaktdaten</legend>
+          <div class="kf-review">
+            <h3 class="kf-review-h">Zusammenfassung</h3>
+            <dl class="kf-dl" id="kf-review"></dl>
+          </div>
+          <div class="kf-row">
+            <label class="kf-field">Name <span class="kf-req">(Pflichtfeld)</span><input name="name" autocomplete="name" required></label>
+            <label class="kf-field">Unternehmen<input name="firma" autocomplete="organization"></label>
+          </div>
+          <div class="kf-row">
+            <label class="kf-field">E-Mail <span class="kf-req">(Pflichtfeld)</span><input type="email" name="email" autocomplete="email" required></label>
+            <label class="kf-field">Telefon<input type="tel" name="tel" autocomplete="tel"></label>
+          </div>
+          <label class="kf-field">Ort des Objekts<input name="ort" autocomplete="off" placeholder="PLZ oder Stadt"></label>
+          <label class="kf-field">Was sollten wir noch wissen?<textarea name="nachricht" rows="3" placeholder="Zum Beispiel Anlass, Zugang zum Objekt, vorhandene Pläne"></textarea></label>
+          <p class="kf-err" id="kf-err-5" role="alert"></p>
+          <p class="kf-hint">Öffnet Ihr E-Mail-Programm mit der fertigen Anfrage. Sie können sie vor dem Senden noch prüfen und ergänzen. Wir verwenden Ihre Angaben nur zur Bearbeitung der Anfrage. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        </fieldset>
+
+        <div class="kf-nav">
+          <button type="button" class="btn btn-ghost kf-back" id="kfBack">Zurück</button>
+          <button type="button" class="btn btn-main kf-next" id="kfNext">Weiter</button>
+          <button type="submit" class="btn btn-main kf-send" id="kfSend">Anfrage per E-Mail senden</button>
+        </div>
+      </form>
+
+      <aside class="kf-side" aria-label="Ihre bisherige Auswahl">
+        <p class="kf-side-h">Ihre Auswahl</p>
+        <dl class="kf-dl kf-dl-side" id="kf-side"></dl>
+        <p class="kf-side-final">Nach dem Klick auf Senden öffnet sich Ihr E-Mail-Programm mit allen Angaben. Dort prüfen Sie die Anfrage und schicken sie ab. Wir melden uns dann mit einer Einschätzung zu Umfang und Ablauf.</p>
+        <p class="kf-side-note">Den Preis nennen wir Ihnen nach einer kurzen Abstimmung zu Objekt, Fläche und Detailgrad.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band band-ink" id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow" data-reveal>Kontakt</p>
+    <h2 data-reveal>Erzählen Sie uns <span class="grad">von Ihrem Objekt</span></h2>
+      <p class="intro" data-reveal>Beschreiben Sie kurz Objekt, Ort und gewünschtes Ergebnis. Wir melden uns mit einer Einschätzung zu Umfang und Ablauf.</p>
+      <div class="direct">
+        <a href="tel:+4915201300728">+49 1520 1300728</a>
+        <a href="mailto:info@digitalevermessung.de">info@digitalevermessung.de</a>
+        <small>Ingolstadt, bundesweit im Einsatz</small>
+      </div>
+    </div>
+    <form id="form" data-reveal>
+      <div class="row">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Unternehmen<input name="firma" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label>E-Mail<input type="email" name="email" autocomplete="email" required></label>
+        <label>Telefon<input type="tel" name="tel" autocomplete="tel"></label>
+      </div>
+      <label>Gewünschte Leistung
+        <select name="leistung">
+          <option>3D-Laserscanning</option><option>Punktwolke</option><option>CAD-Pläne</option><option>BIM-Modell</option><option>Aufmaß</option><option>Drohnenvermessung</option><option>Noch offen, bitte beraten</option>
+        </select>
+      </label>
+      <label>Ihr Projekt<textarea name="nachricht" rows="4" placeholder="Objekt, Ort, ungefähre Fläche, gewünschtes Ergebnis"></textarea></label>
+      <button class="btn btn-main" type="submit">Anfrage per E-Mail senden</button>
+      <p class="hint">Öffnet Ihr E-Mail-Programm mit der fertigen Anfrage. Wir verwenden Ihre Angaben nur zur Bearbeitung der Anfrage. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#" class="brand">Digitale Vermessung</a>
+        <p class="narrow">Präzise Bestandsdaten für sichere Planung. Aus Ingolstadt, bundesweit im Einsatz.</p>
+      </div>
+      <div><h4>Leistungen</h4><ul class="plain">
+        <li><a href="#leistungen">3D-Laserscanning</a></li>
+        <li><a href="#leistungen">Punktwolke erstellen</a></li>
+        <li><a href="#leistungen">CAD-Planerstellung</a></li>
+        <li><a href="#leistungen">3D-BIM-Modell</a></li>
+        <li><a href="#leistungen">Aufmaß-Service</a></li>
+      </ul></div>
+      <div><h4>Unternehmen</h4><ul>
+        <li><a href="#ueber-uns">Über uns</a></li>
+        <li><a href="#referenzen">Referenzen</a></li>
+        <li><a href="#anfrage">Projekt anfragen</a></li>
+      </ul></div>
+      <div><h4>Folgen</h4><ul>
+        <li><a href="https://www.facebook.com/digitalevermessung" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://www.instagram.com/digitalevermessung/" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@DigitaleVermessung" rel="noopener noreferrer">YouTube</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span id="y"></span> Digitale Vermessung</span>
+      <span><a href="impressum.html">Impressum</a> &nbsp; <a href="datenschutz.html">Datenschutzerklärung</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="bar">
+  <a href="tel:+4915201300728" class="btn btn-line">Anrufen</a>
+  <a href="#anfrage" class="btn btn-main">Angebot anfragen</a>
+</div>
+
+<script src="js/site.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/showcase.js" defer></script>
+<script src="js/konfigurator.js" defer></script>
+</body>
+</html>

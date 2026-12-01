@@ -1,0 +1,45 @@
+/* Bewegung: Scroll-Einblendungen, Kennzahlen, Kopfzeile, Hinweis an der Hero-Punktwolke.
+   Versteckt wird nur, wenn motion.js die Klasse .mo an <html> gesetzt hat und keine reduzierte Bewegung gewünscht ist. */
+:root{
+  --mo-ease:cubic-bezier(.23,1,.32,1);
+  --mo-dur:520ms;
+  --mo-shift:12px;
+}
+
+/* Scroll-Einblendung: data-reveal am Element, data-reveal="group" staffelt die direkten Kinder */
+@media (prefers-reduced-motion:no-preference){
+  .mo [data-reveal]:not([data-reveal="group"]):not(.is-in),
+  .mo [data-reveal="group"]>:not(.is-in){opacity:0}
+  .mo [data-reveal].is-in:not(.is-done),
+  .mo [data-reveal="group"]>.is-in:not(.is-done){animation:mo-in var(--mo-dur) var(--mo-ease) var(--reveal-delay,0ms) backwards}
+}
+@keyframes mo-in{
+  from{opacity:0;transform:translate3d(0,var(--mo-shift),0)}
+  to{opacity:1;transform:none}
+}
+
+/* Hochzählende Kennzahlen: feste Ziffernbreite, damit nichts springt */
+.mo-count{font-variant-numeric:tabular-nums}
+.mo-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* Kopfzeile nach dem ersten Scrollen: dichter Hintergrund, Schatten, Logo etwas kleiner */
+.top{transition:background-color 200ms ease,box-shadow 200ms ease}
+.top .brand img{transform-origin:left center;transition:transform 200ms var(--mo-ease)}
+.top.top--scrolled{background-color:rgba(8,20,37,.97);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.top.top--scrolled .brand img{transform:scale(.88)}
+
+/* Hero: Hinweis zum Drehen der Punktwolke */
+.scan-hint{display:inline-flex;align-items:center;gap:.6rem;color:#93a4b8;font-weight:600;transition:opacity 300ms ease}
+.scan-hint::before{content:"";width:1px;height:.9em;background:rgba(147,164,184,.45)}
+.scan-hint.is-used{opacity:0}
+@media (max-width:420px){
+  .scan-note{flex-wrap:wrap;row-gap:.2rem}
+  .scan-hint{flex-basis:100%;padding-left:calc(8px + .6rem)}
+  .scan-hint::before{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .top,.top .brand img{transition-duration:0ms}
+  .top.top--scrolled .brand img{transform:none}
+  .scan-hint{transition:none}
+}

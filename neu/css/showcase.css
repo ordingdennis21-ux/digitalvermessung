@@ -1,0 +1,116 @@
+/* Showcase: "Vom Scan zum Modell" (#workflow) und "Für wen wir arbeiten" (#zielgruppen)
+   Baut auf den Variablen aus site.css (Dunkles Design) auf. Alle Klassen mit Präfix sc-. */
+
+/* Gemeinsam */
+.sc-tabs [role="tab"]{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sc-panel:focus-visible{outline:3px solid var(--a2);outline-offset:4px;border-radius:var(--r)}
+.sc-panel code,.sc-codes code{font:600 .9rem var(--head);background:var(--panel-2);border:1px solid var(--edge);border-radius:8px;padding:.2rem .55rem;margin:0 .35rem .4rem 0;display:inline-block;color:var(--text)}
+/* Ohne JS: alle Inhalte untereinander, Tab-Leisten ausgeblendet */
+.sc-tabs:not(.sc-js) [role="tablist"]{display:none}
+.sc-tabs:not(.sc-js) .sc-panel+.sc-panel{margin-top:32px}
+.sc-tabs.sc-js .sc-panel[hidden]{display:none}
+@keyframes sc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sc-tabs.sc-js .sc-panel:not([hidden]){animation:sc-in .32s cubic-bezier(.23,1,.32,1)}
+
+/* Workflow: Kopf mit Pause-Knopf */
+.sc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.sc-play{flex:none;display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.55rem 1rem;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.03);color:var(--text);font:600 .92rem var(--head);cursor:pointer;transition:border-color .15s,background-color .15s}
+.sc-play:hover{border-color:var(--a1);background:rgba(90,169,255,.08)}
+.sc-play-ico{width:12px;height:12px;position:relative;flex:none}
+.sc-play-ico::before,.sc-play-ico::after{content:"";position:absolute;top:0;bottom:0;width:4px;border-radius:1px;background:var(--a2)}
+.sc-play-ico::before{left:1px}
+.sc-play-ico::after{right:1px}
+.sc-play[data-paused] .sc-play-ico::after{display:none}
+.sc-play[data-paused] .sc-play-ico::before{left:2px;width:0;height:0;background:none;border-radius:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--a2)}
+
+/* Workflow: Raster aus Stationen und Bühne */
+.sc-flow-grid{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:40px;margin-top:44px;align-items:start}
+.sc-steps{display:grid;gap:10px;position:relative}
+.sc-steps::before{content:"";position:absolute;left:39px;top:30px;bottom:30px;width:1px;background:var(--edge)}
+.sc-step{font:inherit;position:relative;display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid transparent;background:none;overflow:hidden;transition:background-color .2s,border-color .2s}
+.sc-step:hover{background:rgba(255,255,255,.03)}
+.sc-step[aria-selected="true"]{background:var(--panel);border-color:var(--edge)}
+.sc-num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--edge);font:800 .9rem var(--head);font-variant-numeric:tabular-nums;color:var(--dim);position:relative;z-index:1;transition:color .2s,border-color .2s,background-color .2s}
+.sc-step[aria-selected="true"] .sc-num{background:var(--grad);border-color:transparent;color:#06121f}
+.sc-step-txt b{display:block;font:700 1.08rem/1.2 var(--head);font-stretch:108%}
+.sc-step-txt small{display:block;margin-top:.2rem;color:var(--dim);font-size:.9rem}
+.sc-step[aria-selected="true"] .sc-step-txt small{color:var(--a2)}
+.sc-prog{position:absolute;left:18px;right:18px;bottom:0;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;opacity:0}
+@keyframes sc-run{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sc-auto .sc-step[aria-selected="true"] .sc-prog{opacity:1;animation:sc-run 7s linear forwards}
+.sc-hold .sc-step[aria-selected="true"] .sc-prog{animation-play-state:paused}
+
+.sc-stage{min-width:0}
+/* Alle Stationen liegen in derselben Rasterzelle: feste Höhe, kein Springen beim Selbstlauf */
+.sc-flow .sc-tabs.sc-js .sc-stage{display:grid}
+.sc-flow .sc-tabs.sc-js .sc-panel{grid-area:1/1}
+.sc-flow .sc-tabs.sc-js .sc-panel[hidden]{display:grid;visibility:hidden}
+.sc-flow .sc-panel{display:grid;gap:0;align-content:start;background:var(--panel);border:1px solid var(--edge);border-radius:22px;overflow:hidden}
+.sc-frame{margin:0;position:relative;background:#000}
+.sc-frame img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.sc-frame img.sc-pos-scan{object-position:50% 62%}
+.sc-frame img.sc-pos-plan{object-position:50% 72%}
+.sc-tag{position:absolute;left:16px;top:16px;padding:.3rem .7rem;border-radius:999px;background:rgba(8,20,37,.78);border:1px solid var(--edge);font:600 .8rem var(--head);color:var(--text)}
+.sc-copy{display:grid;grid-template-columns:1fr auto;gap:8px 40px;padding:28px 30px 30px;align-items:start}
+.sc-copy h3{font-size:1.45rem;grid-column:1}
+.sc-copy p{grid-column:1;color:var(--dim);max-width:60ch}
+.sc-out{grid-column:2;grid-row:1/span 2;min-width:210px;padding-left:24px;border-left:1px solid var(--edge)}
+.sc-out dt{font:700 .82rem var(--head);color:var(--a2);margin-bottom:.5rem}
+.sc-out dd{font-weight:600}
+.sc-foot{margin-top:28px;color:var(--dim)}
+.sc-foot a{color:var(--a2);font-weight:600;text-underline-offset:3px;margin-left:.3rem}
+.sc-foot a:hover{color:var(--text)}
+
+/* Zielgruppen */
+.sc-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.sc-pill{min-height:44px;padding:.6rem 1.15rem;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.03);font:600 .98rem var(--head);color:var(--dim);transition:border-color .15s,color .15s,background-color .15s}
+.sc-pill:hover{border-color:var(--a1);color:var(--text)}
+.sc-pill[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#06121f}
+.sc-card{margin-top:22px;display:grid;grid-template-columns:1.25fr 1fr .9fr;background:var(--panel);border:1px solid var(--edge);border-radius:22px;overflow:hidden}
+.sc-card>div{padding:32px 30px}
+.sc-card>div+div{border-left:1px solid var(--edge)}
+.sc-label{font:700 .82rem var(--head);color:var(--a2);margin-bottom:.8rem;letter-spacing:0}
+.sc-lead{font:700 clamp(1.2rem,1.9vw,1.5rem)/1.25 var(--head);font-stretch:106%;letter-spacing:-.01em;text-wrap:balance;color:var(--text)}
+.sc-task>p:not(.sc-lead){color:var(--dim);margin-top:.9rem}
+.sc-ref{margin-top:1.2rem;padding:14px 16px;border-radius:14px;background:var(--panel-2);border:1px solid var(--edge);font-size:.96rem;color:var(--dim)}
+.sc-ref b{display:block;font:700 .8rem var(--head);color:var(--text);margin-bottom:.2rem}
+.sc-get ul{list-style:none;display:grid;gap:.75rem}
+.sc-get li{padding-left:1.7rem;position:relative}
+.sc-get li::before{content:"";position:absolute;left:0;top:.42rem;width:14px;height:8px;border-left:2px solid var(--a2);border-bottom:2px solid var(--a2);transform:rotate(-45deg) scale(.8)}
+.sc-fmt{display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(90,169,255,.08),transparent 70%)}
+.sc-codes{margin-bottom:1.4rem}
+.sc-fmt .btn{margin-top:auto;text-align:center}
+
+@media(max-width:980px){
+  .sc-flow-grid{grid-template-columns:1fr;gap:20px}
+  .sc-steps{grid-template-columns:repeat(4,1fr);gap:8px}
+  .sc-steps::before{display:none}
+  .sc-step{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
+  .sc-prog{left:14px;right:14px}
+  .sc-card{grid-template-columns:1fr 1fr}
+  .sc-task{grid-column:1/-1}
+  .sc-card>div+div{border-left:0;border-top:1px solid var(--edge)}
+  .sc-card>.sc-fmt{border-left:1px solid var(--edge)}
+}
+@media(max-width:760px){
+  .sc-head{flex-direction:column;align-items:flex-start}
+  .sc-steps{grid-template-columns:1fr 1fr}
+  .sc-step{flex-direction:row;align-items:center;gap:10px;padding:12px}
+  .sc-num{width:36px;height:36px;font-size:.8rem}
+  .sc-step-txt b{font-size:.98rem}
+  .sc-step-txt small{display:none}
+  .sc-frame img{aspect-ratio:4/3}
+  .sc-copy{grid-template-columns:1fr;padding:22px 20px 24px}
+  .sc-out{grid-column:1;grid-row:auto;min-width:0;padding:14px 0 0;border-left:0;border-top:1px solid var(--edge);margin-top:8px}
+  .sc-pills{gap:8px}
+  .sc-pill{font-size:.92rem;padding:.55rem .95rem}
+  .sc-card{grid-template-columns:1fr}
+  .sc-card>div{padding:24px 20px}
+  .sc-card>.sc-fmt{border-left:0}
+  .sc-fmt .btn{margin-top:.4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .sc-tabs.sc-js .sc-panel:not([hidden]){animation:none}
+  .sc-auto .sc-step[aria-selected="true"] .sc-prog{animation:none;opacity:0}
+  .sc-step,.sc-num,.sc-pill,.sc-play{transition:none}
+}
